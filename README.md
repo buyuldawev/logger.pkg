@@ -2,74 +2,104 @@
 
 A lightweight, simple, and colorful logger for Node.js and TypeScript applications.
 
-Display log messages with timestamps, ANSI terminal colors, and support for different JavaScript data types.
+Display structured log messages with ISO 8601 timestamps, ANSI terminal colors, and support for various JavaScript data types.
+
+[![npm version](https://img.shields.io/npm/v/@buyuldawevv/logger?color=green&logo=npm&logoColor=white)](https://www.npmjs.com/package/@buyuldawevv/logger)
+[![npm downloads](https://img.shields.io/npm/dm/@buyuldawevv/logger?color=green&logo=npm&logoColor=white)](https://www.npmjs.com/package/@buyuldawevv/logger)
+[![License](https://img.shields.io/npm/l/@buyuldawevv/logger?color=green)](LICENSE)
+[![GitHub](https://img.shields.io/badge/GitHub-buyuldawev-4a95f7?logo=github&logoColor=white)](https://github.com/buyuldawev)
+
+## Features
+
+- **Five log levels** — `info`, `success`, `warn`, `error`, and `debug`.
+- **Colored output** — distinct ANSI colors for each log level.
+- **Timestamps** — automatic ISO 8601 timestamps.
+- **Flexible messages** — supports strings, numbers, booleans, objects, arrays, errors, and other JavaScript values.
+- **TypeScript support** — includes type declarations.
+- **Simple API** — minimal configuration and straightforward usage.
 
 ## Installation
+
+Using npm:
 
 ```bash
 npm install @buyuldawevv/logger
 ```
 
+Using pnpm:
+
+```bash
+pnpm add @buyuldawevv/logger
+```
+
+Using yarn:
+
+```bash
+yarn add @buyuldawevv/logger
+```
+
 ## Usage
 
-Import the logger:
+Import the `logger` function:
 
 ```typescript
 import { logger } from "@buyuldawevv/logger";
 ```
 
-### Log Messages
+### Log Levels
 
-The logger supports five log types.
+The logger supports five log levels:
 
-**Info**
+| Type | Description |
+|---|---|
+| `info` | General application information |
+| `success` | Successful operations |
+| `warn` | Potential issues or warnings |
+| `error` | Errors and failures |
+| `debug` | Debugging information |
+
+Example:
 
 ```typescript
 logger({
   message: "Application started",
   type: "info"
 });
-```
 
-**Success**
-
-```typescript
 logger({
   message: "User successfully registered",
   type: "success"
 });
-```
 
-**Warning**
-
-```typescript
 logger({
   message: "API response is slow",
   type: "warn"
 });
-```
 
-**Error**
-
-```typescript
 logger({
   message: "Database connection failed",
   type: "error"
 });
-```
 
-**Debug**
-
-```typescript
 logger({
   message: "Debug information",
   type: "debug"
 });
 ```
 
+### Default Log Level
+
+If `type` is omitted, the logger automatically uses `info`.
+
+```typescript
+logger({
+  message: "Server is running"
+});
+```
+
 ## Supported Message Types
 
-The `message` property accepts different JavaScript values.
+The `message` property accepts values of different JavaScript data types.
 
 **String**
 
@@ -86,7 +116,7 @@ logger({ message: 200 });
 logger({ message: true });
 ```
 
-**Object and Array**
+**Objects and Arrays**
 
 ```typescript
 logger({
@@ -111,36 +141,23 @@ logger({
 });
 ```
 
-Other JavaScript values, including `null`, `undefined`, `bigint`, `symbol`, and functions, can also be passed as messages.
+Other values such as `null`, `undefined`, `bigint`, `symbol`, and functions are also supported.
 
-## Default Log Type
+## Colors & Formatting
 
-If the `type` property is omitted, the logger automatically uses `info`.
-
-```typescript
-logger({
-  message: "Server is running"
-});
-```
-
-## Log Types & Colors
-
-Each log type has its own ANSI terminal color.
-
-| Log Type | Color | ANSI Code |
-|---|---|---|
-| `info` | Blue | `\x1b[34m` |
-| `success` | Green | `\x1b[32m` |
-| `warn` | Yellow | `\x1b[33m` |
-| `error` | Red | `\x1b[31m` |
-| `debug` | Gray | `\x1b[90m` |
+Each log level has its own ANSI terminal color.
 
 Additional formatting:
 
-| Element | Color | ANSI Code |
-|---|---|---|
-| Timestamp | Magenta | `\x1b[35m` |
-| Reset | Default | `\x1b[0m` |
+| Element | Color | ANSI Code | Preview |
+|---|---|---|---|
+| Timestamp | Magenta | `\x1b[35m` | ![Magenta](https://img.shields.io/badge/TIMESTAMP-Magenta-FF00FF?style=flat) |
+| INFO | Blue | `\x1b[34m` | ![INFO](https://img.shields.io/badge/INFO-Blue-2196F3?style=flat) |
+| SUCCESS | Green | `\x1b[32m` | ![SUCCESS](https://img.shields.io/badge/SUCCESS-Green-4CAF50?style=flat) |
+| WARN | Yellow | `\x1b[33m` | ![WARN](https://img.shields.io/badge/WARN-Yellow-FFC107?style=flat) |
+| ERROR | Red | `\x1b[31m` | ![ERROR](https://img.shields.io/badge/ERROR-Red-F44336?style=flat) |
+| DEBUG | Gray | `\x1b[90m` | ![DEBUG](https://img.shields.io/badge/DEBUG-Gray-808080?style=flat) |
+| Reset | Default | `\x1b[0m` | ![RESET](https://img.shields.io/badge/RESET-Default-gray?style=flat) |
 
 ## Output Example
 
@@ -152,34 +169,25 @@ Additional formatting:
 [2026-12-12T00:00:04.000Z] [DEBUG] Debug information
 ```
 
-Each log message includes:
+Each log entry contains:
 
-- ISO 8601 timestamp
-- Uppercase log type
-- Formatted message content
-- ANSI terminal color formatting
+- ISO 8601 timestamp.
+- Uppercase log level.
+- Formatted message.
+- ANSI terminal color formatting.
 
 ## TypeScript Support
 
-The package includes TypeScript type definitions.
+The package is written in TypeScript and includes type declarations.
 
-Import types when needed:
+Import the available types:
 
 ```typescript
 import { logger } from "@buyuldawevv/logger";
 import type { ILogger, LogType } from "@buyuldawevv/logger";
 ```
 
-## API Reference
-
-### `logger(options)`
-
-| Property | Type | Required | Default |
-|---|---|---|---|
-| `message` | `unknown` | Yes | — |
-| `type` | `LogType` | No | `"info"` |
-
-### `LogType`
+### LogType
 
 ```typescript
 type LogType =
@@ -190,7 +198,7 @@ type LogType =
   | "debug";
 ```
 
-### `ILogger`
+### ILogger
 
 ```typescript
 interface ILogger {
@@ -199,14 +207,42 @@ interface ILogger {
 }
 ```
 
+## API Reference
+
+### `logger(options)`
+
+Accepts an options object containing the log message and its optional type.
+
+| Property | Type | Required | Default |
+|---|---|---|---|
+| `message` | `unknown` | Yes | — |
+| `type` | `LogType` | No | `"info"` |
+
+**Parameters:**
+
+- `message` — The value to be logged. Accepts any JavaScript value.
+- `type` — The log level used to format the output.
+
+**Returns:** `void`
+
 ## Requirements
 
-- Node.js
-- JavaScript or TypeScript
-- An ANSI-compatible terminal for colored output
+- Node.js environment.
+- JavaScript or TypeScript project.
+- ANSI-compatible terminal for colored output.
+
+## Author
+
+**buyuldawevv**
+
+[![GitHub](https://img.shields.io/badge/GitHub-buyuldawev-4a95f7?logo=github&logoColor=white)](https://github.com/buyuldawev)
+[![npm](https://img.shields.io/badge/npm-%40buyuldawevv-green?logo=npm&logoColor=white)](https://www.npmjs.com/~buyuldawevv)
+[![License](https://img.shields.io/npm/l/@buyuldawevv/logger?color=green&logo=opensourceinitiative&logoColor=white)](LICENSE)
 
 ---
 
-**Author:** [@buyuldawevv](https://www.npmjs.com/~buyuldawevv)
+<div align="center">
 
-**Package:** [@buyuldawevv/logger](https://www.npmjs.com/package/@buyuldawevv/logger)
+**Simple logging. Clear output. Better development.**
+
+</div>
