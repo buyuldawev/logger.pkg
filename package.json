@@ -1,6 +1,6 @@
 {
   "name": "@buyuldawevv/logger",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "private": false,
   "description": "Lightweight TypeScript logger",
   "license": "MIT",
@@ -27,8 +27,8 @@
     "tsup": "^8.5.0",
     "typescript": "^5.0.0"
   },
-   "repository": {
+  "repository": {
     "type": "git",
-    "url": "git+https://github.com/buyuldawevv/logger.pkg.git"
+    "url": "git+https://github.com/buyuldawev/logger.pkg.git"
   }
 }
